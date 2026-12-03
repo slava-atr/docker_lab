@@ -1,0 +1,19 @@
+services:
+  frontend:
+    image: vyatr/docker-lab:1.0
+    ports:
+      - "8080:80"
+
+  api:
+    image: containous/whoami
+    platform: linux/amd64
+
+  logger:
+    image: busybox
+    command: sh -c 'while true; do date >> /data/log.txt; sleep 5; done'
+    volumes:
+      - logger-data:/data
+
+volumes:
+  logger-data:
+  
